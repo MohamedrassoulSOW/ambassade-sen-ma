@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche{% endblock %}
+{% block description %}Recherche dans les pages, actualités et questions fréquentes.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Recherche</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Pages, actualités, billets et questions fréquentes publiées sur le portail.</p>
+        </header>
+        <form method="get" action="{{ path('search') }}" class="search-bar" role="search">
+            <label class="visually-hidden" for="q">Termes recherchés</label>
+            <input class="form-control" id="q" type="search" name="q" value="{{ query }}" minlength="2" required>
+            <button class="btn btn-sn" type="submit">Rechercher</button>
+        </form>
+        {% if query|length >= 2 %}
+            <p class="search-count">{{ hits|length }} résultat{{ hits|length > 1 ? 's' }} pour « {{ query }} ».</p>
+            <div class="row g-3">
+                {% for hit in hits %}
+                    <div class="col-md-6">
+                        <article class="panel">
+                            <p class="news-cat">{{ hit.type }}</p>
+                            <h2 class="h4"><a href="{{ hit.url }}">{{ hit.title }}</a></h2>
+                            <p class="mb-0">{{ hit.excerpt|excerpt }}</p>
+                        </article>
+                    </div>
+                {% else %}
+                    <p>Aucun contenu publié ne correspond à cette recherche.</p>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Saisissez au moins deux caractères.</p>
+        {% endif %}
+    </div>
+{% endblock %}

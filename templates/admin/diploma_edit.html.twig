@@ -1,0 +1,26 @@
+{% extends '@EasyAdmin/crud/edit.html.twig' %}
+
+{% block main %}
+    {% set dossier = entity.instance %}
+    <section class="content-panel mb-3">
+        <div class="content-panel-body">
+            <h2 class="h5">Dossier {{ dossier.reference }}</h2>
+            <p>{{ dossier.fullName }} — {{ dossier.email }} — {{ dossier.phone }}</p>
+            <p>Né(e) le {{ dossier.birthDate|date('d/m/Y') }}, passeport {{ dossier.passportNumber }}, {{ dossier.city }}.</p>
+            <p>{{ dossier.level.label }} — {{ dossier.diplomaTitle }}</p>
+            <p>{{ dossier.institution }}, {{ dossier.country }}, {{ dossier.awardedYear }}.</p>
+            <p>{{ dossier.message|nl2br }}</p>
+            <h3 class="h6">Pièces jointes</h3>
+            {% if dossier.documents is empty %}
+                <p class="mb-0">Aucune pièce n’est enregistrée.</p>
+            {% else %}
+                <ul class="mb-0">
+                    {% for document in dossier.documents %}
+                        <li><a href="{{ path('admin_diploma_file', {filename: document.storedName}) }}">{{ document.kind.label }} — {{ document.originalName }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </section>
+    {{ parent() }}
+{% endblock %}

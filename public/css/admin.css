@@ -1,0 +1,185 @@
+:root {
+    --ea-primary: #0b5c32;
+    --ea-primary-foreground: #ffffff;
+    --ea-primary-foreground-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+    --ea-primary-foreground-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23ffffff'/%3e%3c/svg%3e");
+    --ea-radius: 0.45rem;
+}
+
+.ea-dark-scheme {
+    --ea-primary: #3dbe78;
+    --ea-primary-foreground: #083d22;
+    --ea-primary-foreground-check-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23083d22' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+    --ea-primary-foreground-radio-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23083d22'/%3e%3c/svg%3e");
+}
+
+.ea-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: left;
+}
+
+.ea-brand img {
+    width: 32px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.ea-brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.ea-brand strong {
+    font-size: 0.98rem;
+}
+
+.ea-brand small {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.ea-sidebar-logo .logo::after {
+    content: "";
+    display: block;
+    width: 4.6rem;
+    height: 4px;
+    margin-top: 0.45rem;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #00853f 0 33.333%, #f6d44a 33.333% 66.666%, #e31b23 66.666% 100%);
+}
+
+.admin-lead {
+    max-width: 42rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+}
+
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.05rem 1.1rem 1rem;
+    border: 1px solid var(--border-color, #e6e4e0);
+    border-top: 4px solid #00853f;
+    border-radius: 0.9rem;
+    background: var(--content-panel-bg, #fff);
+}
+
+.admin-grid .admin-card:nth-child(3n + 2) {
+    border-top-color: #e6b325;
+}
+
+.admin-grid .admin-card:nth-child(3n) {
+    border-top-color: #c8102e;
+}
+
+.admin-card.is-alert {
+    border-top-color: #c8102e;
+    background: #fff7f7;
+}
+
+.admin-card h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.admin-count {
+    margin: 0.35rem 0 0.15rem;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #0b5c32;
+}
+
+.admin-count span,
+.admin-count.is-text {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.admin-text {
+    margin: 0.55rem 0 0;
+    color: var(--text-color);
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: auto 0 0;
+    padding-top: 0.9rem;
+}
+
+.admin-account {
+    display: grid;
+    gap: 1rem;
+    max-width: 38rem;
+}
+
+.admin-identity {
+    margin: 0.45rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.admin-email {
+    margin: 0.15rem 0 0;
+    color: var(--text-muted);
+}
+
+.admin-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.8rem 0 0;
+}
+
+.admin-roles .badge {
+    background: #e7f6ee;
+    color: #0b5c32;
+    font-weight: 700;
+}
+
+.admin-password .login-field {
+    margin-bottom: 0.9rem;
+}
+
+.admin-password label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.login-secret {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.login-secret button {
+    flex: 0 0 auto;
+    border: 1px solid var(--border-color, #d7d4ce);
+    border-radius: 999px;
+    padding: 0 0.85rem;
+    background: var(--body-bg, #fff);
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.admin-password .btn {
+    margin-top: 0.3rem;
+}

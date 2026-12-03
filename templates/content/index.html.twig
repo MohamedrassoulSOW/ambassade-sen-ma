@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block description %}{{ introduction }}{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>{{ title }}</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">{{ introduction }}</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    {% for page in pages %}
+                        <div class="col-md-6">
+                            <a class="panel quick-link" href="{{ path(app.request.attributes.get('_route')|replace({'_index': '_show'}), {slug: page.slug}) }}">
+                                <p class="news-cat">{{ loop.index }}</p>
+                                <h2>{{ page.title }}</h2>
+                                <p>{{ page.excerpt }}</p>
+                                <span class="news-more">Lire la page</span>
+                            </a>
+                        </div>
+                    {% else %}
+                        {% if app.request.attributes.get('_route') != 'embassy_index' %}
+                            <p>Les pages de cette rubrique seront publiées après validation.</p>
+                        {% endif %}
+                    {% endfor %}
+                    {% if app.request.attributes.get('_route') == 'embassy_index' %}
+                        <div class="col-md-6">
+                            <a class="panel quick-link" href="{{ path('derogation_request') }}">
+                                <p class="news-cat">Séjour étudiant</p>
+                                <h2>Dérogation</h2>
+                                <p>Demande de dérogation pour le titre de séjour étudiant.</p>
+                                <span class="news-more">Déposer une demande</span>
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a class="panel quick-link" href="{{ path('diploma_request') }}">
+                                <p class="news-cat">Diplômes</p>
+                                <h2>Authentification des diplômes</h2>
+                                <p>Demande d’authentification d’un diplôme auprès de l’Ambassade à Rabat.</p>
+                                <span class="news-more">Déposer une demande</span>
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                {{ include('_practical.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

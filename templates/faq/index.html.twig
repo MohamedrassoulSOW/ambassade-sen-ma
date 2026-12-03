@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Foire aux questions{% endblock %}
+{% block description %}Réponses aux questions fréquentes sur l’Ambassade du Sénégal à Rabat.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Foire aux questions</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Réponses publiées par l’Ambassade. Pour une question diplomatique, de coopération ou de presse, utilisez le formulaire de contact.</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                {% for theme, items in groups %}
+                    {% set themeId = loop.index %}
+                    <section class="faq-theme">
+                        <h2>{{ theme }}</h2>
+                        <div class="accordion" id="theme-{{ themeId }}">
+                            {% for item in items %}
+                                <div class="accordion-item" id="faq-{{ item.id }}">
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reponse-{{ item.id }}" aria-expanded="false" aria-controls="reponse-{{ item.id }}">
+                                            {{ item.question }}
+                                        </button>
+                                    </h3>
+                                    <div id="reponse-{{ item.id }}" class="accordion-collapse collapse" data-bs-parent="#theme-{{ themeId }}">
+                                        <div class="accordion-body prose">{{ item.answer|nl2br }}</div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% else %}
+                    <p>Les questions publiées apparaîtront ici.</p>
+                {% endfor %}
+            </div>
+            <div class="col-lg-4">
+                {{ include('_practical.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

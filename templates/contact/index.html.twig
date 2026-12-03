@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact{% endblock %}
+{% block description %}Adresse, téléphone et formulaire de contact de l’Ambassade du Sénégal à Rabat.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Contact et accès</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Coordonnées de l’Ambassade à Rabat. Le formulaire sert à une question diplomatique, de coopération ou de presse. En cas d’urgence, utilisez le téléphone.</p>
+        </header>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="panel">
+                    <h2>Adresse</h2>
+                    <p class="mb-0">{{ site_setting('address') }}<br>{{ site_setting('postal_box') }}<br>{{ site_setting('city') }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="panel">
+                    <h2>Téléphone</h2>
+                    {% for phone in site_setting('phones')|lines %}
+                        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+                    {% endfor %}
+                    <h3 class="h6 mt-3">Courriel</h3>
+                    <p class="mb-0">{{ site_setting('email', 'À confirmer') }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="panel">
+                    <h2>Horaires</h2>
+                    <p>{{ site_setting('hours') }}</p>
+                    <p class="mb-0"><a href="https://www.openstreetmap.org/search?query={{ site_setting('map_query')|url_encode }}">Ouvrir le plan d’accès</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel">
+                    <h2>Écrire au poste</h2>
+                    <p class="alert alert-warning">Ce formulaire s’adresse à l’Ambassade. En cas d’urgence, utilisez le téléphone.</p>
+                    {{ form_start(form) }}
+                        {% if form.vars.submitted and not form.vars.valid %}
+                            <div class="alert alert-danger" role="alert">Le message n’a pas été envoyé. Vérifiez les champs signalés.</div>
+                        {% endif %}
+                        {{ form_row(form.name) }}
+                        {{ form_row(form.email) }}
+                        {{ form_row(form.subject) }}
+                        {{ form_row(form.message) }}
+                        {{ form_row(form.website) }}
+                        {{ form_widget(form.startedAt) }}
+                        <button class="btn btn-sn" type="submit">Envoyer</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <nav class="panel sibling-nav" aria-label="Avant d’écrire">
+                    <h2>Avant d’écrire</h2>
+                    <ul>
+                        <li><a href="{{ path('faq') }}">Lire les questions fréquentes</a></li>
+                        <li><a href="{{ path('derogation_request') }}">Dérogation</a></li>
+                        <li><a href="{{ path('diploma_request') }}">Authentification des diplômes</a></li>
+                        <li><a href="{{ path('embassy_index') }}">Présentation de l’Ambassade</a></li>
+                        <li><a href="{{ path('news_index') }}">Consulter les actualités</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+{% endblock %}

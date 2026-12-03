@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Blog{% endblock %}
+{% block description %}Billets, photographies et vidéos publiés par l’Ambassade du Sénégal au Maroc.{% endblock %}
+
+{% block body %}
+    {% set mois = {'1':'JAN','2':'FÉV','3':'MAR','4':'AVR','5':'MAI','6':'JUN','7':'JUL','8':'AOÛ','9':'SEP','10':'OCT','11':'NOV','12':'DÉC'} %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Blog</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Billets, photographies et vidéos publiés par l’Ambassade à Rabat.</p>
+            <p><a href="{{ path('news_index') }}">Actualités</a></p>
+        </header>
+        <div class="row g-4">
+            {% for post in posts %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="news-card">
+                        <a class="news-visual" href="{{ path('blog_show', {slug: post.slug}) }}">
+                            {% if post.coverFileName %}
+                                <img src="{{ path('blog_file', {filename: post.coverFileName}) }}" alt="{{ post.coverAlt }}">
+                            {% else %}
+                                <span class="news-placeholder" aria-hidden="true"></span>
+                            {% endif %}
+                            {% if post.publishedAt %}
+                                <span class="date-badge">
+                                    <span>{{ mois[post.publishedAt|date('n')] }}</span>
+                                    <strong>{{ post.publishedAt|date('d') }}</strong>
+                                </span>
+                            {% endif %}
+                        </a>
+                        <div class="news-body">
+                            <p class="news-cat">Blog</p>
+                            <h2><a href="{{ path('blog_show', {slug: post.slug}) }}">{{ post.title }}</a></h2>
+                            <p>{{ post.excerpt }}</p>
+                            <a class="news-more" href="{{ path('blog_show', {slug: post.slug}) }}">Voir plus</a>
+                        </div>
+                    </article>
+                </div>
+            {% else %}
+                <p>Les billets validés apparaîtront ici.</p>
+            {% endfor %}
+        </div>
+        {% if pages > 1 %}
+            <nav class="mt-4" aria-label="Pagination du blog">
+                <ul class="pagination">
+                    {% for number in 1..pages %}
+                        <li class="page-item {{ number == page ? 'active' }}">
+                            <a class="page-link" href="{{ path('blog_index', {page: number}) }}">{{ number }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
+{% endblock %}

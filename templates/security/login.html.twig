@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion — Ambassade du Sénégal au Maroc</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body class="login-page">
+    <main class="login-shell" id="contenu">
+        <section class="login-aside" aria-label="Ambassade du Sénégal au Maroc">
+            <img src="{{ asset('images/flag.svg') }}" alt="Drapeau du Sénégal" width="72" height="48">
+            <p class="login-kicker">République du Sénégal</p>
+            <p class="login-motto">Un Peuple – Un But – Une Foi</p>
+            <h1>Ambassade du Sénégal au Maroc</h1>
+            <p class="login-aside-text">Espace réservé au personnel habilité pour publier les contenus du portail.</p>
+        </section>
+        <section class="login-panel">
+            <h2>Connexion</h2>
+            <p class="login-lead">Utilisez le courriel et le mot de passe de votre compte. Les visiteurs du site public n’ont pas d’accès ici.</p>
+            {% if error %}
+                <div class="alert alert-danger" role="alert">Identifiants refusés ou compte désactivé. Vérifiez le courriel et le mot de passe, puis réessayez.</div>
+            {% endif %}
+            <form method="post" action="{{ path('app_login') }}">
+                <div class="login-field">
+                    <label for="email">Courriel</label>
+                    <input class="form-control" type="email" id="email" name="email" value="{{ last_username }}" autocomplete="username" inputmode="email" spellcheck="false" required {% if last_username is empty %}autofocus{% endif %}>
+                </div>
+                <div class="login-field">
+                    <label for="password">Mot de passe</label>
+                    <div class="login-secret">
+                        <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required {% if last_username is not empty %}autofocus{% endif %}>
+                        <button type="button" data-toggle-password="password" aria-pressed="false">Afficher</button>
+                    </div>
+                </div>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button class="btn btn-sn login-submit" type="submit">Se connecter</button>
+            </form>
+            <p class="login-back"><a href="{{ path('home') }}">Retour au site public</a></p>
+        </section>
+    </main>
+    <script src="{{ asset('js/password-toggle.js') }}"></script>
+</body>
+</html>

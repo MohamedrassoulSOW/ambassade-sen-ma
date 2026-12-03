@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Message envoyé{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Message bien reçu</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Votre message a été transmis à l’Ambassade. Ce formulaire n’est pas un canal d’urgence : en cas de besoin immédiat, utilisez le téléphone.</p>
+        </header>
+        <a class="btn btn-sn" href="{{ path('home') }}">Retour à l’accueil</a>
+    </div>
+{% endblock %}

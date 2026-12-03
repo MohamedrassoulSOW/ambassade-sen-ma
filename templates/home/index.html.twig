@@ -1,0 +1,238 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+{% block description %}Informations officielles de l’Ambassade du Sénégal au Royaume du Maroc.{% endblock %}
+
+{% block body %}
+    {% set card_images = [
+        asset('images/slider/senegal.jpg'),
+        asset('images/slider/maroc.jpg'),
+        asset('images/slider/accueil.jpg')
+    ] %}
+    {% set mois = {'1':'JAN','2':'FÉV','3':'MAR','4':'AVR','5':'MAI','6':'JUN','7':'JUL','8':'AOÛ','9':'SEP','10':'OCT','11':'NOV','12':'DÉC'} %}
+
+    <section class="hero-slider" aria-label="Diaporama de l’accueil">
+        {% if slides is not empty %}
+            <div id="accueil-slider" class="carousel slide" {% if slides|length > 1 %}data-bs-ride="carousel" data-bs-interval="6000"{% endif %}>
+                <div class="carousel-inner">
+                    {% for slide in slides %}
+                        <div class="carousel-item {{ loop.first ? 'active' }}">
+                            {% if slide.kind.value == 'video' and slide.fileName %}
+                                <video muted loop playsinline preload="metadata" {{ loop.first ? 'autoplay' }} src="{{ path('slide_file', {filename: slide.fileName}) }}">
+                                    {{ slide.altText|default(slide.title) }}
+                                </video>
+                            {% elseif slide.kind.value == 'video' %}
+                                {% set embed = video_background(slide.videoUrl) %}
+                                {% if embed %}
+                                    <iframe {% if loop.first %}src="{{ embed }}"{% endif %} data-src="{{ embed }}" title="{{ slide.altText|default(slide.title) }}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                {% endif %}
+                            {% elseif slide.fileName %}
+                                <img src="{{ path('slide_file', {filename: slide.fileName}) }}" alt="{{ slide.altText }}">
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if slides|length > 1 %}
+                    <button class="carousel-control-prev" type="button" data-bs-target="#accueil-slider" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Diapositive précédente</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#accueil-slider" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Diapositive suivante</span>
+                    </button>
+                {% endif %}
+            </div>
+        {% endif %}
+        <div class="hero-copy">
+            <p class="hero-kicker">Un Peuple – Un But – Une Foi</p>
+            <h1>{{ site_setting('home_title', 'L’Ambassade du Sénégal au Royaume du Maroc') }}</h1>
+            <a class="hero-more" href="{{ path('embassy_index') }}">
+                <span class="hero-more-icon" aria-hidden="true">›</span>
+                Découvrir l’Ambassade
+            </a>
+        </div>
+    </section>
+
+    <section class="home-board">
+        <div class="container">
+            {% if announcements is not empty %}
+                <div class="mb-4">
+                    {% for announcement in announcements %}
+                        <article class="alert {{ announcement.level.value == 'urgent' ? 'alert-danger' : 'alert-warning' }}">
+                            <h2 class="h5">{{ announcement.title }}</h2>
+                            <p class="mb-2">{{ announcement.body }}</p>
+                            {% if announcement.linkUrl %}
+                                <a href="{{ announcement.linkUrl }}">{{ announcement.linkLabel|default('En savoir plus') }}</a>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="section-head">
+                <h2>Le portail</h2>
+                <p>{{ site_setting('home_lead') }}</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <article class="panel rubric">
+                        <h3><a href="{{ path('embassy_index') }}">L’Ambassade</a></h3>
+                        <p>Mission diplomatique à Rabat : mandat, organisation et message de l’Ambassadeur.</p>
+                        <ul>
+                            {% for page in embassyPages %}
+                                <li><a href="{{ path('embassy_show', {slug: page.slug}) }}">{{ page.title }}</a></li>
+                            {% endfor %}
+                            <li><a href="{{ path('derogation_request') }}">Dérogation</a></li>
+                            <li><a href="{{ path('diploma_request') }}">Authentification des diplômes</a></li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-lg-4">
+                    <article class="panel rubric">
+                        <h3><a href="{{ path('relations_index') }}">Sénégal–Maroc</a></h3>
+                        <p>Coopération, visites et partenariats suivis par la mission.</p>
+                        <ul>
+                            {% for page in relationPages %}
+                                <li><a href="{{ path('relations_show', {slug: page.slug}) }}">{{ page.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-lg-4">
+                    <article class="panel rubric">
+                        <h3><a href="{{ path('senegal_index') }}">Le Sénégal</a></h3>
+                        <p>Repères sur le pays, ses institutions, son économie et sa culture.</p>
+                        <ul>
+                            {% for page in senegalPages %}
+                                <li><a href="{{ path('senegal_show', {slug: page.slug}) }}">{{ page.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                </div>
+            </div>
+
+            <div class="practical-bar">
+                <div>
+                    <h2>Adresse</h2>
+                    <p>{{ site_setting('address') }}<br>{{ site_setting('postal_box') }}, {{ site_setting('city') }}</p>
+                </div>
+                <div>
+                    <h2>Téléphone</h2>
+                    {% for phone in site_setting('phones')|lines %}
+                        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+                    {% endfor %}
+                </div>
+                <div>
+                    <h2>Horaires</h2>
+                    <p>{{ site_setting('hours') }}</p>
+                </div>
+                <div class="practical-actions">
+                    <a class="btn btn-sn" href="{{ path('contact') }}">Écrire à l’Ambassade</a>
+                    <a class="btn btn-outline-sn" href="{{ path('faq') }}">Questions fréquentes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-news">
+        <div class="container">
+            <div class="section-head section-head-center">
+                <h2>Actualités de l’Ambassade</h2>
+                <p>Communiqués et annonces publiés par la mission à Rabat.</p>
+                <p><a href="{{ path('news_index') }}">Toutes les actualités</a></p>
+            </div>
+            <div class="row g-4">
+                {% for article in news %}
+                    <div class="col-md-6 col-xl-4">
+                        <article class="news-card">
+                            <a class="news-visual" href="{{ path('news_show', {slug: article.slug}) }}">
+                                <img src="{{ card_images[loop.index0 % card_images|length] }}" alt="">
+                                {% if article.publishedAt %}
+                                    <span class="date-badge">
+                                        <span>{{ mois[article.publishedAt|date('n')] }}</span>
+                                        <strong>{{ article.publishedAt|date('d') }}</strong>
+                                    </span>
+                                {% endif %}
+                            </a>
+                            <div class="news-body">
+                                <p class="news-cat">{{ article.category.label }}</p>
+                                <h3><a href="{{ path('news_show', {slug: article.slug}) }}">{{ article.title }}</a></h3>
+                                <p>{{ article.excerpt }}</p>
+                                <a class="news-more" href="{{ path('news_show', {slug: article.slug}) }}">Voir plus</a>
+                            </div>
+                        </article>
+                    </div>
+                {% else %}
+                    <p>Les communiqués validés apparaîtront ici.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="home-blog">
+        <div class="container">
+            <div class="section-head">
+                <h2>Blog</h2>
+                <p>Billets, photographies et vidéos de la mission à Rabat.</p>
+                <p><a href="{{ path('blog_index') }}">Tous les billets</a></p>
+            </div>
+            <div class="row g-4">
+                {% for post in posts %}
+                    <div class="col-md-6 col-xl-4">
+                        <article class="news-card">
+                            <a class="news-visual" href="{{ path('blog_show', {slug: post.slug}) }}">
+                                {% if post.coverFileName %}
+                                    <img src="{{ path('blog_file', {filename: post.coverFileName}) }}" alt="{{ post.coverAlt }}">
+                                {% else %}
+                                    <span class="news-placeholder" aria-hidden="true"></span>
+                                {% endif %}
+                                {% if post.publishedAt %}
+                                    <span class="date-badge">
+                                        <span>{{ mois[post.publishedAt|date('n')] }}</span>
+                                        <strong>{{ post.publishedAt|date('d') }}</strong>
+                                    </span>
+                                {% endif %}
+                            </a>
+                            <div class="news-body">
+                                <p class="news-cat">Blog</p>
+                                <h3><a href="{{ path('blog_show', {slug: post.slug}) }}">{{ post.title }}</a></h3>
+                                <p>{{ post.excerpt }}</p>
+                                <a class="news-more" href="{{ path('blog_show', {slug: post.slug}) }}">Voir plus</a>
+                            </div>
+                        </article>
+                    </div>
+                {% else %}
+                    <p>Les billets validés apparaîtront ici.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="home-faq">
+        <div class="container">
+            <div class="section-head">
+                <h2>Questions fréquentes</h2>
+                <p>Les réponses publiées par l’Ambassade. Le détail est sur la page dédiée.</p>
+            </div>
+            <div class="row g-3">
+                {% for item in faq %}
+                    <div class="col-md-4">
+                        <article class="panel">
+                            <p class="news-cat">{{ item.theme }}</p>
+                            <h3><a href="{{ path('faq') }}#faq-{{ item.id }}">{{ item.question }}</a></h3>
+                            <p class="mb-0">{{ item.answer }}</p>
+                        </article>
+                    </div>
+                {% else %}
+                    <p>Les questions publiées apparaîtront ici.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('js/hero-slider.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block robots %}{{ preview|default(false) ? 'noindex, nofollow' : 'index, follow' }}{% endblock %}
+
+{% block body %}
+    <article class="container section-space">
+        {% if preview|default(false) %}
+            <p class="alert alert-warning">Aperçu réservé aux éditeurs. Statut : {{ post.status.label }}.</p>
+        {% endif %}
+        <header class="page-intro">
+            <p class="news-cat">Blog{% if post.publishedAt %} · {{ french_date(post.publishedAt) }}{% endif %}</p>
+            <h1>{{ post.title }}</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">{{ post.excerpt }}</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel prose-panel">
+                    {% if post.coverFileName %}
+                        <figure class="blog-cover">
+                            <img src="{{ path('blog_file', {filename: post.coverFileName}) }}" alt="{{ post.coverAlt }}">
+                        </figure>
+                    {% endif %}
+                    <div class="prose">{{ post.content|nl2br }}</div>
+                    {% if post.media is not empty %}
+                        <div class="blog-gallery">
+                            {% for item in post.media %}
+                                {% if item.kind.value == 'photo' and item.fileName %}
+                                    <figure class="blog-figure">
+                                        <img src="{{ path('blog_file', {filename: item.fileName}) }}" alt="{{ item.altText }}">
+                                        {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+                                    </figure>
+                                {% elseif item.kind.value == 'video' %}
+                                    {% set embed = video_embed(item.videoUrl) %}
+                                    <figure class="blog-figure blog-figure-video">
+                                        {% if embed %}
+                                            <div class="blog-video">
+                                                <iframe src="{{ embed }}" title="{{ item.caption|default(post.title) }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                            </div>
+                                        {% elseif item.fileName %}
+                                            <div class="blog-video">
+                                                <video controls preload="metadata" src="{{ path('blog_file', {filename: item.fileName}) }}">
+                                                    Votre navigateur ne lit pas cette vidéo.
+                                                </video>
+                                            </div>
+                                        {% elseif item.videoUrl %}
+                                            <p class="blog-video-link"><a href="{{ item.videoUrl }}">Voir la vidéo</a></p>
+                                        {% endif %}
+                                        {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+                                    </figure>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if post.authorName %}
+                        <p class="small text-secondary mt-4 mb-0">{{ post.authorName }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <nav class="panel sibling-nav" aria-label="Autres rubriques">
+                    <h2>Aller plus loin</h2>
+                    <ul>
+                        <li><a href="{{ path('blog_index') }}">Tous les billets</a></li>
+                        <li><a href="{{ path('news_index') }}">Actualités</a></li>
+                        <li><a href="{{ path('embassy_index') }}">L’Ambassade</a></li>
+                    </ul>
+                </nav>
+                {{ include('_practical.html.twig') }}
+            </div>
+        </div>
+    </article>
+{% endblock %}

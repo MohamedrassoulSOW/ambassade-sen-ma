@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confidentialité{% endblock %}
+{% block description %}Notice de confidentialité du portail de l’Ambassade du Sénégal au Maroc.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Confidentialité</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Données collectées par ce portail. Les finalités et les durées de conservation sont confirmées par l’Ambassade avant la mise en production.</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel prose-panel">
+                    <div class="prose">{{ site_setting('privacy_notice')|nl2br }}</div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <nav class="panel sibling-nav" aria-label="Informations légales">
+                    <h2>À lire aussi</h2>
+                    <ul>
+                        <li><a href="{{ path('legal_notice') }}">Mentions légales</a></li>
+                        <li><a href="{{ path('contact') }}">Exercer une demande</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+{% endblock %}

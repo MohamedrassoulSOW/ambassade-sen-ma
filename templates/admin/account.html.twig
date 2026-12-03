@@ -1,0 +1,54 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Mon compte{% endblock %}
+
+{% block main %}
+    <div class="admin-account">
+        <section class="admin-card">
+            <h2>Identité</h2>
+            <p class="admin-identity">{{ account.fullName }}</p>
+            <p class="admin-email">{{ account.email }}</p>
+            <p class="admin-roles">
+                {% for role in account.roles %}
+                    {% if role != 'ROLE_USER' %}
+                        <span class="badge">
+                            {{ role == 'ROLE_ADMIN' ? 'Administrateur technique' : (role == 'ROLE_EDITOR' ? 'Administrateur éditorial' : (role == 'ROLE_AGENT' ? 'Agent' : role)) }}
+                        </span>
+                    {% endif %}
+                {% endfor %}
+            </p>
+        </section>
+        <section class="admin-card">
+            <h2>Mot de passe</h2>
+            <p class="admin-text">Choisissez au moins 12 caractères. Le changement prend effet à la prochaine connexion.</p>
+            {% if error %}
+                <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endif %}
+            <form method="post" class="admin-password">
+                <div class="login-field">
+                    <label for="current-password">Mot de passe actuel</label>
+                    <div class="login-secret">
+                        <input class="form-control" type="password" id="current-password" name="current_password" autocomplete="current-password" required>
+                        <button type="button" data-toggle-password="current-password" aria-pressed="false">Afficher</button>
+                    </div>
+                </div>
+                <div class="login-field">
+                    <label for="new-password">Nouveau mot de passe</label>
+                    <div class="login-secret">
+                        <input class="form-control" type="password" id="new-password" name="new_password" autocomplete="new-password" minlength="12" required>
+                        <button type="button" data-toggle-password="new-password" aria-pressed="false">Afficher</button>
+                    </div>
+                </div>
+                <div class="login-field">
+                    <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+                    <div class="login-secret">
+                        <input class="form-control" type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" minlength="12" required>
+                        <button type="button" data-toggle-password="confirm-password" aria-pressed="false">Afficher</button>
+                    </div>
+                </div>
+                <input type="hidden" name="_token" value="{{ csrf_token('account-password') }}">
+                <button class="btn btn-primary" type="submit">Enregistrer le mot de passe</button>
+            </form>
+        </section>
+    </div>
+{% endblock %}

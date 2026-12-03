@@ -1,0 +1,18 @@
+framework:
+    rate_limiter:
+        contact_form:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
+        derogation_form:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
+        diploma_form:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
+        appointment_form:
+            policy: sliding_window
+            limit: 8
+            interval: '15 minutes'

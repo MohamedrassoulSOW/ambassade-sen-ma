@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales{% endblock %}
+{% block description %}Mentions légales du portail de l’Ambassade du Sénégal au Maroc.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Mentions légales</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Informations d’édition du portail. Le texte définitif est validé par l’Ambassade avant la mise en ligne officielle.</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel prose-panel">
+                    <div class="prose">{{ site_setting('legal_notice')|nl2br }}</div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <nav class="panel sibling-nav" aria-label="Informations légales">
+                    <h2>À lire aussi</h2>
+                    <ul>
+                        <li><a href="{{ path('privacy') }}">Confidentialité</a></li>
+                        <li><a href="{{ path('contact') }}">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+{% endblock %}

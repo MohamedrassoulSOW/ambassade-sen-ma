@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dérogation pour titre de séjour étudiant{% endblock %}
+{% block description %}Déposer une demande de dérogation pour l’établissement ou le renouvellement d’un titre de séjour étudiant auprès de l’Ambassade du Sénégal à Rabat.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Dérogation pour titre de séjour étudiant</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Les demandes de dérogation sont adressées à l’Ambassade du Sénégal à Rabat. Le dépôt de ce formulaire ne vaut pas délivrance de la dérogation.</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel">
+                    <h2>Déposer la demande</h2>
+                    {{ form_start(form) }}
+                        {% if form.vars.submitted and not form.vars.valid %}
+                            <div class="alert alert-danger" role="alert">La demande n’a pas été envoyée. Vérifiez les champs signalés.</div>
+                        {% endif %}
+                        {{ form_row(form.kind) }}
+                        <div class="row">
+                            <div class="col-md-6">{{ form_row(form.lastName) }}</div>
+                            <div class="col-md-6">{{ form_row(form.firstName) }}</div>
+                        </div>
+                        {{ form_row(form.birthDate) }}
+                        <div class="row">
+                            <div class="col-md-6">{{ form_row(form.email) }}</div>
+                            <div class="col-md-6">{{ form_row(form.phone) }}</div>
+                        </div>
+                        {{ form_row(form.passportNumber) }}
+                        {{ form_row(form.city) }}
+                        {{ form_row(form.institution) }}
+                        {{ form_row(form.program) }}
+                        {{ form_row(form.message) }}
+                        {{ form_row(form.passportIdentityFile) }}
+                        {{ form_row(form.passportEntryFile) }}
+                        {{ form_row(form.enrollmentFile) }}
+                        {{ form_row(form.leaseFile) }}
+                        {{ form_row(form.supportLetterFile) }}
+                        {{ form_row(form.consent) }}
+                        {{ form_row(form.website) }}
+                        {{ form_widget(form.startedAt) }}
+                        <button class="btn btn-sn" type="submit">Envoyer la demande</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="panel">
+                    <h2>Pièces à joindre</h2>
+                    <ul>
+                        <li>passeport, page d’identité ;</li>
+                        <li>passeport, page du tampon d’entrée au Maroc ;</li>
+                        <li>certificat d’inscription ;</li>
+                        <li>contrat de bail ;</li>
+                        <li>lettre de prise en charge.</li>
+                    </ul>
+                    <p>Le Consulat général de Casablanca indique un délai de traitement qui varie généralement entre 2 et 12 semaines, selon la nature du dossier et le volume des demandes.</p>
+                    <p>Les attestations consulaires — casier judiciaire, attestation de prise en charge et déclaration sur l’honneur — se demandent auprès du Consulat général.</p>
+                    <p class="mb-0"><a href="https://consulsencasa.sn/etudiants/">Démarches étudiantes du Consulat général</a></p>
+                </div>
+                <div class="panel mt-3">
+                    <h2>Téléphone</h2>
+                    {% for phone in site_setting('phones')|lines %}
+                        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+                    {% endfor %}
+                    <p class="mb-0 mt-3">En cas d’urgence, utilisez le téléphone. Ce formulaire n’est pas un canal d’urgence.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

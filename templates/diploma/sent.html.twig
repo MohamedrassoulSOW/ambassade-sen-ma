@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande reçue{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Demande bien reçue</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            {% if reference %}
+                <p class="page-lead">Votre demande d’authentification est enregistrée sous la référence <strong>{{ reference }}</strong>. Conservez-la pour tout échange avec l’Ambassade. Ce dépôt ne vaut pas authentification du diplôme.</p>
+            {% else %}
+                <p class="page-lead">Votre demande a été prise en compte. Ce dépôt ne vaut pas authentification du diplôme.</p>
+            {% endif %}
+        </header>
+        <a class="btn btn-sn" href="{{ path('home') }}">Retour à l’accueil</a>
+    </div>
+{% endblock %}

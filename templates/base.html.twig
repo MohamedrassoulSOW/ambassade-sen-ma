@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Accueil{% endblock %} — Ambassade du Sénégal au Maroc</title>
+    <meta name="description" content="{% block description %}Portail institutionnel de l’Ambassade de la République du Sénégal au Royaume du Maroc.{% endblock %}">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+    <link rel="canonical" href="{{ absolute_url(app.request.pathInfo) }}">
+    <meta property="og:title" content="{{ block('title') }} — Ambassade du Sénégal au Maroc">
+    <meta property="og:description" content="{{ block('description') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    {% for announcement in urgent_announcements() %}
+        <div class="urgent-banner" role="status">
+            <strong>{{ announcement.title }}.</strong>
+            {{ announcement.body }}
+            {% if announcement.linkUrl %}
+                <a href="{{ announcement.linkUrl }}">{{ announcement.linkLabel|default('En savoir plus') }}</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <header class="site-header">
+        <nav class="navbar navbar-expand-xl" aria-label="Navigation principale">
+            <div class="container-fluid px-4">
+                <a class="brand" href="{{ path('home') }}">
+                    <img src="{{ asset('images/flag.svg') }}" width="54" height="36" alt="">
+                    <span class="brand-text">
+                        <span class="brand-kicker">République du Sénégal</span>
+                        <span class="brand-motto">Un Peuple – Un But – Une Foi</span>
+                        <span class="brand-title">Ambassade du Sénégal au Maroc</span>
+                        <span class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </span>
+                </a>
+                <div class="header-actions">
+                    <a class="header-search" href="{{ path('search') }}" aria-label="Rechercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-3.5-3.5"></path>
+                        </svg>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse" id="menu-principal">
+                    {% set route = app.request.attributes.get('_route')|default('') %}
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link {{ route == 'home' ? 'active' }}" href="{{ path('home') }}" {{ route == 'home' ? 'aria-current="page"' }}>Accueil</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ route starts with 'embassy' ? 'active' }}" href="{{ path('embassy_index') }}" data-bs-toggle="dropdown" aria-expanded="false">L’Ambassade</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ path('embassy_index') }}">Présentation</a></li>
+                                <li><a class="dropdown-item" href="{{ path('embassy_show', {slug: 'mot-de-l-ambassadeur'}) }}">Mot de l’Ambassadeur</a></li>
+                                <li><a class="dropdown-item" href="{{ path('embassy_show', {slug: 'missions'}) }}">Missions</a></li>
+                                <li><a class="dropdown-item" href="{{ path('embassy_show', {slug: 'organisation'}) }}">Organisation</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle {{ route starts with 'derogation' or route starts with 'diploma' ? 'active' }}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Démarches</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item {{ route starts with 'derogation' ? 'active' }}" href="{{ path('derogation_request') }}" {{ route starts with 'derogation' ? 'aria-current="page"' }}>Dérogation</a></li>
+                                <li><a class="dropdown-item {{ route starts with 'diploma' ? 'active' }}" href="{{ path('diploma_request') }}" {{ route starts with 'diploma' ? 'aria-current="page"' }}>Authentification des diplômes</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ route starts with 'senegal' or route starts with 'relations' ? 'active' }}" href="{{ path('senegal_index') }}" data-bs-toggle="dropdown" aria-expanded="false">Le Sénégal</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ path('senegal_index') }}">Présentation</a></li>
+                                <li><a class="dropdown-item" href="{{ path('relations_index') }}">Sénégal–Maroc</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link {{ route starts with 'news' or route == 'media_index' ? 'active' }}" href="{{ path('news_index') }}">Actualités</a></li>
+                        <li class="nav-item"><a class="nav-link {{ route starts with 'blog' ? 'active' }}" href="{{ path('blog_index') }}">Blog</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ route == 'contact' or route == 'faq' ? 'active' }}" href="{{ path('contact') }}" data-bs-toggle="dropdown" aria-expanded="false">Contact</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ path('contact') }}">Nous écrire</a></li>
+                                <li><a class="dropdown-item" href="{{ path('faq') }}">Foire aux questions</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        {% if breadcrumb is defined %}
+            <div class="container">
+                <nav class="mt-3" aria-label="Fil d’Ariane">
+                    <ol class="breadcrumb">
+                        {% for item in breadcrumb %}
+                            <li class="breadcrumb-item {{ loop.last ? 'active' }}" {{ loop.last ? 'aria-current="page"' }}>
+                                {% if item[1] and not loop.last %}
+                                    <a href="{{ path(item[1], item[2]|default({})) }}">{{ item[0] }}</a>
+                                {% else %}
+                                    {{ item[0] }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </nav>
+            </div>
+        {% endif %}
+        {% for label, messages in app.flashes %}
+            <div class="container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ label == 'error' ? 'danger' : (label == 'success' ? 'success' : 'info') }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h2>Ambassade du Sénégal au Maroc</h2>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="{{ path('embassy_index') }}">Présentation</a></li>
+                        <li><a href="{{ path('derogation_request') }}">Dérogation</a></li>
+                        <li><a href="{{ path('diploma_request') }}">Authentification des diplômes</a></li>
+                        <li><a href="{{ path('relations_index') }}">Sénégal–Maroc</a></li>
+                        <li><a href="{{ path('senegal_index') }}">Le Sénégal</a></li>
+                        <li><a href="{{ path('news_index') }}">Actualités</a></li>
+                        <li><a href="{{ path('blog_index') }}">Blog</a></li>
+                        <li><a href="{{ path('faq') }}">Foire aux questions</a></li>
+                        <li><a href="{{ path('contact') }}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h2>Adresse</h2>
+                    <p>{{ site_setting('address') }}<br>{{ site_setting('postal_box') }}<br>{{ site_setting('city') }}</p>
+                    <p><a href="https://www.openstreetmap.org/search?query={{ site_setting('map_query')|url_encode }}">Plan d’accès</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h2>Contact</h2>
+                    {% for phone in site_setting('phones')|lines %}
+                        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+                    {% endfor %}
+                    <p class="mt-3 mb-1">Horaires</p>
+                    <p>{{ site_setting('hours') }}</p>
+                </div>
+            </div>
+            <p class="footer-note">
+                <a href="{{ path('legal_notice') }}">Mentions légales</a>
+                · <a href="{{ path('privacy') }}">Confidentialité</a>
+                · <a href="{{ path('app_login') }}">Espace de gestion</a>
+                <br>© {{ 'now'|date('Y') }} Ambassade de la République du Sénégal au Royaume du Maroc
+            </p>
+        </div>
+    </footer>
+    <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

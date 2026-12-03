@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.excerpt }}{% endblock %}
+{% block robots %}{{ preview|default(false) ? 'noindex, nofollow' : 'index, follow' }}{% endblock %}
+
+{% block body %}
+    <article class="container section-space">
+        {% if preview|default(false) %}
+            <p class="alert alert-warning">Aperçu réservé aux éditeurs. Statut : {{ article.status.label }}.</p>
+        {% endif %}
+        <header class="page-intro">
+            <p class="news-cat">{{ article.category.label }}{% if article.publishedAt %} · {{ french_date(article.publishedAt) }}{% endif %}</p>
+            <h1>{{ article.title }}</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">{{ article.excerpt }}</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel prose-panel">
+                    <div class="prose">{{ article.content|nl2br }}</div>
+                    {% if article.authorName %}
+                        <p class="small text-secondary mt-4 mb-0">{{ article.authorName }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <nav class="panel sibling-nav" aria-label="Autres rubriques">
+                    <h2>Aller plus loin</h2>
+                    <ul>
+                        <li><a href="{{ path('news_index') }}">Toutes les actualités</a></li>
+                        <li><a href="{{ path('blog_index') }}">Blog</a></li>
+                        <li><a href="{{ path('media_index') }}">Médiathèque</a></li>
+                        <li><a href="{{ path('embassy_index') }}">L’Ambassade</a></li>
+                    </ul>
+                </nav>
+                {{ include('_practical.html.twig') }}
+            </div>
+        </div>
+    </article>
+{% endblock %}

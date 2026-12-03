@@ -1,0 +1,14 @@
+<aside class="panel practical">
+    <h2>À l’ambassade</h2>
+    <p>{{ site_setting('address') }}<br>{{ site_setting('postal_box') }}<br>{{ site_setting('city') }}</p>
+    <h3>Téléphone</h3>
+    {% for phone in site_setting('phones')|lines %}
+        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+    {% endfor %}
+    <h3>Horaires</h3>
+    <p>{{ site_setting('hours') }}</p>
+    <p class="practical-links">
+        <a href="{{ path('contact') }}">Contact</a>
+        <a href="{{ path('faq') }}">Questions fréquentes</a>
+    </p>
+</aside>

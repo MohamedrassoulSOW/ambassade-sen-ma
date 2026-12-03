@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Authentification des diplômes{% endblock %}
+{% block description %}Déposer une demande d’authentification de diplôme auprès de l’Ambassade du Sénégal à Rabat.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Demande d’authentification des diplômes</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Les personnes qui résident à l’étranger déposent le dossier auprès de l’Ambassade ou du Consulat du Sénégal de leur pays de résidence. Ce formulaire s’adresse à l’Ambassade à Rabat. Le dépôt ne vaut pas authentification.</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel">
+                    <h2>Déposer la demande</h2>
+                    {{ form_start(form) }}
+                        {% if form.vars.submitted and not form.vars.valid %}
+                            <div class="alert alert-danger" role="alert">La demande n’a pas été envoyée. Vérifiez les champs signalés.</div>
+                        {% endif %}
+                        {{ form_row(form.level) }}
+                        {{ form_row(form.diplomaTitle) }}
+                        {{ form_row(form.institution) }}
+                        <div class="row">
+                            <div class="col-md-6">{{ form_row(form.awardedYear) }}</div>
+                            <div class="col-md-6">{{ form_row(form.country) }}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">{{ form_row(form.lastName) }}</div>
+                            <div class="col-md-6">{{ form_row(form.firstName) }}</div>
+                        </div>
+                        {{ form_row(form.birthDate) }}
+                        <div class="row">
+                            <div class="col-md-6">{{ form_row(form.email) }}</div>
+                            <div class="col-md-6">{{ form_row(form.phone) }}</div>
+                        </div>
+                        {{ form_row(form.passportNumber) }}
+                        {{ form_row(form.city) }}
+                        {{ form_row(form.message) }}
+                        {{ form_row(form.diplomaFile) }}
+                        {{ form_row(form.passportFile) }}
+                        {{ form_row(form.consularCardFile) }}
+                        {{ form_row(form.consent) }}
+                        {{ form_row(form.website) }}
+                        {{ form_widget(form.startedAt) }}
+                        <button class="btn btn-sn" type="submit">Envoyer la demande</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="panel">
+                    <h2>Pièces à joindre</h2>
+                    <ul>
+                        <li>le document à authentifier ;</li>
+                        <li>le passeport ;</li>
+                        <li>la carte consulaire.</li>
+                    </ul>
+                    <p class="mb-0">Le diplôme doit avoir été délivré par un établissement reconnu ou habilité par le ministère de l’Enseignement supérieur. L’Ambassade peut demander un complément. Ce formulaire transmet les copies numériques. L’Ambassade précisera s’il faut présenter les originaux.</p>
+                </div>
+                <div class="panel mt-3">
+                    <h2>Téléphone</h2>
+                    {% for phone in site_setting('phones')|lines %}
+                        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+                    {% endfor %}
+                    <p class="mb-0 mt-3">En cas d’urgence, utilisez le téléphone. Ce formulaire n’est pas un canal d’urgence.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

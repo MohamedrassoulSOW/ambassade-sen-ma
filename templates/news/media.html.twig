@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Médiathèque{% endblock %}
+{% block description %}Documents, photographies et vidéos autorisés par l’Ambassade du Sénégal au Maroc.{% endblock %}
+
+{% block body %}
+    <div class="container section-space">
+        <header class="page-intro">
+            <h1>Médiathèque</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="page-lead">Documents, photographies et vidéos contrôlés avant mise en ligne. Chaque photographie est accompagnée d’un texte alternatif.</p>
+        </header>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    {% for item in items %}
+                        <div class="col-md-6">
+                            <article class="panel">
+                                <p class="news-cat">{{ item.kind.label }}</p>
+                                <h2>{{ item.title }}</h2>
+                                {% if item.caption %}<p>{{ item.caption }}</p>{% endif %}
+                                {% if item.fileName %}
+                                    <img src="{{ path('media_file', {filename: item.fileName}) }}" alt="{{ item.kind.value == 'photo' ? item.altText : '' }}" class="img-fluid mb-2 {{ item.kind.value != 'photo' ? 'd-none' }}">
+                                    <p class="mb-0"><a href="{{ path('media_file', {filename: item.fileName}) }}">Télécharger le fichier</a></p>
+                                {% endif %}
+                                {% if item.videoUrl %}
+                                    <p class="mb-0"><a href="{{ item.videoUrl }}">Voir la vidéo</a></p>
+                                {% endif %}
+                            </article>
+                        </div>
+                    {% else %}
+                        <p>Les documents et visuels validés par l’Ambassade apparaîtront ici.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <nav class="panel sibling-nav" aria-label="Actualités">
+                    <h2>Actualités</h2>
+                    <ul>
+                        <li><a href="{{ path('news_index') }}">Tous les communiqués</a></li>
+                        <li><a href="{{ path('blog_index') }}">Blog</a></li>
+                    </ul>
+                </nav>
+                {{ include('_practical.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
