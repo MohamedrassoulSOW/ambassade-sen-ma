@@ -4,25 +4,36 @@
 
 {% block main %}
     <div class="admin-home">
-        <p class="admin-lead">Choisissez une rubrique pour la modifier. Un texte en brouillon reste invisible sur le site public tant qu’il n’est pas publié.</p>
-        <div class="admin-grid">
-            {% for area in areas %}
-                <article class="admin-card{{ area.title == 'Messages' and area.count > 0 ? ' is-alert' : '' }}">
-                    <h2>{{ area.title }}</h2>
-                    {% if area.count is not null %}
-                        <p class="admin-count">{{ area.count }} <span>{{ area.detail }}</span></p>
-                    {% else %}
-                        <p class="admin-count is-text">{{ area.detail }}</p>
+        <p class="admin-lead">Gérez le site depuis ces rubriques. Les contenus en brouillon ne s’affichent pas au public.</p>
+
+        {% for section in sections %}
+            <section class="admin-section">
+                <header class="admin-section-head">
+                    <h2>{{ section.title }}</h2>
+                    {% if section.intro %}
+                        <p>{{ section.intro }}</p>
                     {% endif %}
-                    <p class="admin-text">{{ area.text }}</p>
-                    <p class="admin-actions">
-                        <a class="btn btn-primary" href="{{ area.manage }}">Gérer</a>
-                        {% if area.public %}
-                            <a class="btn btn-secondary" href="{{ area.public }}">Voir sur le site</a>
-                        {% endif %}
-                    </p>
-                </article>
-            {% endfor %}
-        </div>
+                </header>
+                <div class="admin-grid">
+                    {% for area in section.cards %}
+                        <article class="admin-card{{ area.alert ? ' is-alert' : '' }}">
+                            <h3>{{ area.title }}</h3>
+                            {% if area.count is not null %}
+                                <p class="admin-count">{{ area.count }} <span>{{ area.detail }}</span></p>
+                            {% else %}
+                                <p class="admin-count is-text">{{ area.detail }}</p>
+                            {% endif %}
+                            <p class="admin-text">{{ area.text }}</p>
+                            <p class="admin-actions">
+                                <a class="btn btn-primary" href="{{ area.manage }}">Ouvrir</a>
+                                {% if area.public %}
+                                    <a class="btn btn-secondary" href="{{ area.public }}" target="_blank" rel="noopener">Voir</a>
+                                {% endif %}
+                            </p>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
     </div>
 {% endblock %}

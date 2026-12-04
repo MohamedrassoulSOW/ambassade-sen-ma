@@ -13,9 +13,11 @@ php -S 127.0.0.1:8765 -t public
 
 Le site est alors disponible sur http://127.0.0.1:8765 et l’administration sur http://127.0.0.1:8765/admin/connexion. Sur cette machine, le port 8000 est refusé par Windows.
 
+Les fixtures créent uniquement les comptes et les champs de coordonnées (vides). Les pages, actualités, blog, FAQ et diaporama se gèrent ensuite depuis l’administration.
+
 La base locale est un fichier SQLite (`var/data.db`). Pour MySQL ou PostgreSQL, remplacer `DATABASE_URL` dans `.env.local`.
 
-## Comptes de démonstration
+## Comptes d’administration
 
 À changer avant tout déploiement.
 
@@ -37,8 +39,8 @@ Les courriels partent par Symfony Mailer. En local, `MAILER_DSN=null://null` les
 
 ## Avant une mise en production
 
-- Remplacer le secret, les mots de passe et la base de démonstration.
-- Confirmer l’adresse, les téléphones et les horaires de l’Ambassade.
-- Désactiver le bandeau de démonstration (coordonnée `demo_banner` = 0).
+- Remplacer le secret et les mots de passe des comptes.
+- Renseigner les coordonnées, pages et actualités depuis `/admin`.
+- Pour repartir d’un site vide : `php bin/console doctrine:fixtures:load --no-interaction`.
 - Servir le site en HTTPS et planifier les sauvegardes.
 - Le champ `locale` des contenus est prêt pour une langue supplémentaire, sans refonte des pages.

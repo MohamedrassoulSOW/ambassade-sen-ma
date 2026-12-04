@@ -437,6 +437,13 @@ h1 {
     background: #102018;
 }
 
+.hero-fallback {
+    height: clamp(420px, 68vh, 640px);
+    background:
+        linear-gradient(160deg, rgba(8, 20, 14, 0.55), rgba(11, 92, 50, 0.72)),
+        linear-gradient(90deg, #00853f 0 33.333%, #f6d44a 33.333% 66.666%, #e31b23 66.666% 100%);
+}
+
 .hero-slider .carousel-item {
     height: clamp(420px, 68vh, 640px);
 }

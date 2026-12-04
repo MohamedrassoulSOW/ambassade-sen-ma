@@ -30,8 +30,8 @@ final class SiteSettingCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('Coordonnée')
             ->setEntityLabelInPlural('Textes et coordonnées')
-            ->setHelp(Crud::PAGE_INDEX, 'Ces valeurs sont publiées sur le site : accueil, pied de page, formulaire de contact, mentions légales et confidentialité.')
-            ->setHelp(Crud::PAGE_EDIT, 'La modification est visible sur le site public dès l’enregistrement.')
+            ->setHelp(Crud::PAGE_INDEX, 'Renseignez ici l’adresse, les téléphones, le titre d’accueil, les mentions légales et la confidentialité. Tout est enregistré en base et visible dès l’enregistrement.')
+            ->setHelp(Crud::PAGE_EDIT, 'Modifiez uniquement la valeur. Le libellé indique où le texte apparaît sur le site.')
             ->setEntityPermission('ROLE_EDITOR')
             ->setDefaultSort(['label' => 'ASC']);
     }

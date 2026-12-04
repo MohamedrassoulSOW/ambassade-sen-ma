@@ -56,32 +56,57 @@
 
 .admin-lead {
     max-width: 42rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     color: var(--text-muted);
+}
+
+.admin-section {
+    margin-bottom: 1.75rem;
+}
+
+.admin-section-head {
+    margin-bottom: 0.85rem;
+}
+
+.admin-section-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0b5c32;
+}
+
+.admin-section-head p {
+    margin: 0.25rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
 }
 
 .admin-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 0.9rem;
 }
 
 .admin-card {
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 1.05rem 1.1rem 1rem;
+    padding: 1rem 1.05rem 0.95rem;
     border: 1px solid var(--border-color, #e6e4e0);
     border-top: 4px solid #00853f;
-    border-radius: 0.9rem;
+    border-radius: 0.85rem;
     background: var(--content-panel-bg, #fff);
 }
 
-.admin-grid .admin-card:nth-child(3n + 2) {
+.admin-section:nth-child(2) .admin-card {
+    border-top-color: #00853f;
+}
+
+.admin-section:nth-child(3) .admin-card {
     border-top-color: #e6b325;
 }
 
-.admin-grid .admin-card:nth-child(3n) {
+.admin-section:nth-child(4) .admin-card {
     border-top-color: #c8102e;
 }
 
@@ -90,9 +115,9 @@
     background: #fff7f7;
 }
 
-.admin-card h2 {
+.admin-card h3 {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
 }
 
 .admin-count {
