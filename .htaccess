@@ -1,0 +1,8 @@
+# Point the virtual host document root to /public when the host
+# cannot change the web root (shared hosting / Git deploy).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+DirectoryIndex public/index.php
