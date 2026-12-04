@@ -77,10 +77,13 @@ final class SiteContentProvisioner
         $this->ensureStorageDirectories();
 
         if (!$this->tableExists('site_setting')) {
+            // Les anciennes migrations sont en SQL SQLite : on crée le schéma
+            // depuis les entités pour MySQL (local WAMP / hébergement) et SQLite.
             $this->runConsole([
-                'command' => 'doctrine:migrations:migrate',
+                'command' => 'doctrine:schema:update',
+                '--force' => true,
+                '--complete' => true,
                 '--no-interaction' => true,
-                '--allow-no-migration' => true,
             ]);
             $this->entityManager->clear();
         }

@@ -12,11 +12,19 @@ php -S 127.0.0.1:8765 -t public
 
 Le site est alors disponible sur http://127.0.0.1:8765 et l’administration sur http://127.0.0.1:8765/admin/connexion. Sur cette machine, le port 8000 est refusé par Windows.
 
-`composer db-local` crée la base SQLite locale (`var/data.db`) et la remplit avec des données de test (pages, actualités, blog, FAQ, diaporama, coordonnées). Pour une base vide (comptes + champs seulement) : `php bin/console doctrine:fixtures:load --no-interaction --group=base`.
+`composer db-local` crée/met à jour le schéma et charge des données de test (pages, actualités, blog, FAQ, diaporama, coordonnées). Pour une base vide (comptes + champs seulement) : `php bin/console doctrine:fixtures:load --no-interaction --group=base`.
 
-La base locale est un fichier SQLite (`var/data.db`). Pour MySQL ou PostgreSQL, remplacer `DATABASE_URL` dans `.env.local`.
+Par défaut, `.env` utilise SQLite (`var/data.db`). Pour MySQL WAMP (root sans mot de passe), ajoutez dans `.env.local` :
 
-En local, créez un fichier `.env.local` avec `APP_ENV=dev` et `APP_DEBUG=1`. En production, le fichier `.env` reste en `APP_ENV=prod` / `APP_DEBUG=0` pour ne jamais afficher le code des erreurs.
+```env
+APP_ENV=dev
+APP_DEBUG=1
+DATABASE_URL="mysql://root@127.0.0.1:3306/ambassade?serverVersion=8.0&charset=utf8mb4"
+```
+
+Puis : `composer db-local`.
+
+En production, gardez `APP_ENV=prod` / `APP_DEBUG=0` pour ne jamais afficher le code des erreurs.
 
 ## Comptes d’administration
 
