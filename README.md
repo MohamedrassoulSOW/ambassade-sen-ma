@@ -6,14 +6,13 @@ Application Symfony 7.4 et Bootstrap 5.3, en français. Les textes livrés sont 
 
 ```powershell
 composer install
-php bin/console doctrine:migrations:migrate --no-interaction
-php bin/console doctrine:fixtures:load --no-interaction
+composer db-local
 php -S 127.0.0.1:8765 -t public
 ```
 
 Le site est alors disponible sur http://127.0.0.1:8765 et l’administration sur http://127.0.0.1:8765/admin/connexion. Sur cette machine, le port 8000 est refusé par Windows.
 
-Les fixtures créent uniquement les comptes et les champs de coordonnées (vides). Les pages, actualités, blog, FAQ et diaporama se gèrent ensuite depuis l’administration.
+`composer db-local` crée la base SQLite locale (`var/data.db`) et la remplit avec des données de test (pages, actualités, blog, FAQ, diaporama, coordonnées). Pour une base vide (comptes + champs seulement) : `php bin/console doctrine:fixtures:load --no-interaction --group=base`.
 
 La base locale est un fichier SQLite (`var/data.db`). Pour MySQL ou PostgreSQL, remplacer `DATABASE_URL` dans `.env.local`.
 

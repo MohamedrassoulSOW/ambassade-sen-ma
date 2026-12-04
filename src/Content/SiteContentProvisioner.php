@@ -93,6 +93,7 @@ final class SiteContentProvisioner
             $this->runConsole([
                 'command' => 'doctrine:fixtures:load',
                 '--no-interaction' => true,
+                '--group' => 'base',
             ]);
             $this->entityManager->clear();
         }

@@ -8,14 +8,20 @@ use App\Content\SiteContentCatalog;
 use App\Entity\SiteSetting;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class AppFixtures extends Fixture
+class AppFixtures extends Fixture implements FixtureGroupInterface
 {
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
     ) {
+    }
+
+    public static function getGroups(): array
+    {
+        return ['base'];
     }
 
     public function load(ObjectManager $manager): void
