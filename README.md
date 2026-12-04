@@ -16,6 +16,8 @@ Le site est alors disponible sur http://127.0.0.1:8765 et l’administration sur
 
 La base locale est un fichier SQLite (`var/data.db`). Pour MySQL ou PostgreSQL, remplacer `DATABASE_URL` dans `.env.local`.
 
+En local, créez un fichier `.env.local` avec `APP_ENV=dev` et `APP_DEBUG=1`. En production, le fichier `.env` reste en `APP_ENV=prod` / `APP_DEBUG=0` pour ne jamais afficher le code des erreurs.
+
 ## Comptes d’administration
 
 À changer avant tout déploiement.

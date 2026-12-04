@@ -1093,6 +1093,17 @@ main .alert {
     margin-top: 0.4rem;
 }
 
+.login-hint {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: #4b5563;
+}
+
+.login-hint code {
+    font-size: 0.84rem;
+    color: #0b5c32;
+}
+
 .login-back {
     margin: 1.2rem 0 0;
 }

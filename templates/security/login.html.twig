@@ -22,7 +22,7 @@
             <h2>Connexion</h2>
             <p class="login-lead">Utilisez le courriel et le mot de passe de votre compte. Les visiteurs du site public n’ont pas d’accès ici.</p>
             {% if error %}
-                <div class="alert alert-danger" role="alert">Identifiants refusés ou compte désactivé. Vérifiez le courriel et le mot de passe, puis réessayez.</div>
+                <div class="alert alert-danger" role="alert">{{ error_message }}</div>
             {% endif %}
             <form method="post" action="{{ path('app_login') }}">
                 <div class="login-field">
@@ -39,6 +39,9 @@
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
                 <button class="btn btn-sn login-submit" type="submit">Se connecter</button>
             </form>
+            {% if app.environment != 'prod' %}
+                <p class="login-hint">Compte de test : <code>admin@ambassade.local</code> / <code>Changez-Moi-Admin-2026</code></p>
+            {% endif %}
             <p class="login-back"><a href="{{ path('home') }}">Retour au site public</a></p>
         </section>
     </main>

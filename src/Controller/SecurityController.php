@@ -7,6 +7,8 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
+use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class SecurityController extends AbstractController
@@ -18,9 +20,20 @@ final class SecurityController extends AbstractController
             return $this->redirectToRoute('admin');
         }
 
+        $error = $authenticationUtils->getLastAuthenticationError();
+        $errorMessage = null;
+        if ($error instanceof TooManyLoginAttemptsAuthenticationException) {
+            $errorMessage = 'Trop de tentatives. Attendez quelques minutes avant de réessayer.';
+        } elseif ($error instanceof CustomUserMessageAccountStatusException) {
+            $errorMessage = 'Ce compte est désactivé.';
+        } elseif ($error !== null) {
+            $errorMessage = 'Identifiants refusés ou compte désactivé. Vérifiez le courriel et le mot de passe, puis réessayez.';
+        }
+
         return $this->render('security/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
-            'error' => $authenticationUtils->getLastAuthenticationError(),
+            'error' => $error,
+            'error_message' => $errorMessage,
         ]);
     }
 
