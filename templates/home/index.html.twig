@@ -245,7 +245,7 @@
                             <article class="panel">
                                 <p class="news-cat">{{ item.theme }}</p>
                                 <h3><a href="{{ path('faq') }}#faq-{{ item.id }}">{{ item.question }}</a></h3>
-                                <p class="mb-0">{{ item.answer|u.truncate(160, '…') }}</p>
+                                <p class="mb-0">{{ item.answer|striptags|slice(0, 160) }}{% if item.answer|striptags|length > 160 %}…{% endif %}</p>
                             </article>
                         </div>
                     {% endfor %}
