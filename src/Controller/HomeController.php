@@ -47,7 +47,7 @@ final class HomeController extends AbstractController
             'embassyPages' => $pages->findPublishedBySection(PageSection::Embassy),
             'relationPages' => $pages->findPublishedBySection(PageSection::Relations),
             'senegalPages' => $pages->findPublishedBySection(PageSection::Senegal),
-            'faq' => $faq->findPublished(),
+            'faq' => $faq->findLatest(3),
         ]);
     }
 
