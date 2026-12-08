@@ -120,42 +120,70 @@
     </main>
 
     <footer class="site-footer">
+        <div class="footer-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <h2>Ambassade du Sénégal au Maroc</h2>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="footer-brand-link" href="{{ path('home') }}">
+                        <img src="{{ asset('images/flag.svg') }}" width="48" height="32" alt="">
+                        <span>
+                            <strong>Ambassade du Sénégal</strong>
+                            <span>au Royaume du Maroc</span>
+                        </span>
+                    </a>
+                    <p>Mission diplomatique de la République du Sénégal à Rabat.</p>
+                    <p class="footer-hours">{{ site_setting('hours') }}</p>
+                    <a class="footer-cta" href="{{ path('contact') }}">Nous écrire</a>
+                </div>
+
+                <nav class="footer-col" aria-label="L’Ambassade">
+                    <h2>L’Ambassade</h2>
                     <ul class="list-unstyled footer-links">
                         <li><a href="{{ path('embassy_index') }}">Présentation</a></li>
+                        <li><a href="{{ path('embassy_show', {slug: 'mot-de-l-ambassadeur'}) }}">Mot de l’Ambassadeur</a></li>
+                        <li><a href="{{ path('embassy_show', {slug: 'missions'}) }}">Missions</a></li>
+                        <li><a href="{{ path('senegal_index') }}">Le Sénégal</a></li>
+                        <li><a href="{{ path('relations_index') }}">Sénégal–Maroc</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Services">
+                    <h2>Services</h2>
+                    <ul class="list-unstyled footer-links">
                         <li><a href="{{ path('derogation_request') }}">Dérogation</a></li>
                         <li><a href="{{ path('diploma_request') }}">Authentification des diplômes</a></li>
-                        <li><a href="{{ path('relations_index') }}">Sénégal–Maroc</a></li>
-                        <li><a href="{{ path('senegal_index') }}">Le Sénégal</a></li>
                         <li><a href="{{ path('news_index') }}">Actualités</a></li>
                         <li><a href="{{ path('blog_index') }}">Blog</a></li>
-                        <li><a href="{{ path('faq') }}">Foire aux questions</a></li>
-                        <li><a href="{{ path('contact') }}">Contact</a></li>
+                        <li><a href="{{ path('faq') }}">Questions fréquentes</a></li>
                     </ul>
-                </div>
-                <div class="col-md-4">
-                    <h2>Adresse</h2>
-                    <p>{{ site_setting('address') }}<br>{{ site_setting('postal_box') }}<br>{{ site_setting('city') }}</p>
-                    <p><a href="https://www.openstreetmap.org/search?query={{ site_setting('map_query')|url_encode }}">Plan d’accès</a></p>
-                </div>
-                <div class="col-md-4">
-                    <h2>Contact</h2>
+                </nav>
+
+                <div class="footer-col footer-contact">
+                    <h2>Coordonnées</h2>
+                    <p class="footer-address">
+                        {{ site_setting('address') }}{% if site_setting('postal_box') %}, {{ site_setting('postal_box') }}{% endif %}<br>
+                        {{ site_setting('city') }}
+                    </p>
                     {% for phone in site_setting('phones')|lines %}
-                        <p class="mb-1"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
+                        <p class="footer-meta"><a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a></p>
                     {% endfor %}
-                    <p class="mt-3 mb-1">Horaires</p>
-                    <p>{{ site_setting('hours') }}</p>
+                    {% if site_setting('email') %}
+                        <p class="footer-meta"><a href="mailto:{{ site_setting('email') }}">{{ site_setting('email') }}</a></p>
+                    {% endif %}
+                    <p class="footer-meta mb-0">
+                        <a href="https://www.openstreetmap.org/search?query={{ site_setting('map_query')|url_encode }}" rel="noopener noreferrer" target="_blank">Plan d’accès</a>
+                    </p>
                 </div>
             </div>
-            <p class="footer-note">
-                <a href="{{ path('legal_notice') }}">Mentions légales</a>
-                · <a href="{{ path('privacy') }}">Confidentialité</a>
-                · <a href="{{ path('app_login') }}">Espace de gestion</a>
-                <br>© {{ 'now'|date('Y') }} Ambassade de la République du Sénégal au Royaume du Maroc
-            </p>
+
+            <div class="footer-note">
+                <nav class="footer-legal" aria-label="Informations légales">
+                    <a href="{{ path('legal_notice') }}">Mentions légales</a>
+                    <a href="{{ path('privacy') }}">Confidentialité</a>
+                    <a href="{{ path('app_login') }}">Espace de gestion</a>
+                </nav>
+                <p>© {{ 'now'|date('Y') }} Ambassade de la République du Sénégal au Royaume du Maroc</p>
+            </div>
         </div>
     </footer>
     <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>

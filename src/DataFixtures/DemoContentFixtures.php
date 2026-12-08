@@ -116,8 +116,11 @@ class DemoContentFixtures extends Fixture implements DependentFixtureInterface, 
     private function loadNews(ObjectManager $manager): void
     {
         $articles = [
-            [NewsCategory::Statement, 'Communiqué de test', 'communique-de-test', true, 'Premier communiqué pour vérifier la rubrique Actualités.', "Ceci est un communiqué de test.\n\nIl permet de contrôler l’affichage sur l’accueil et la page Actualités."],
-            [NewsCategory::Cooperation, 'Note de coopération Sénégal–Maroc', 'note-cooperation-test', false, 'Note bilatérale de démonstration.', "Cette note de test décrit un exemple de coopération suivie par la mission à Rabat."],
+            [NewsCategory::Statement, 'Communiqué sur la rentrée consulaire', 'communique-rentree-consulaire', true, 'Organisation des permanences et des services à la chancellerie pour la rentrée.', "L’Ambassade informe le public de l’organisation des permanences à la rentrée.\n\nLes horaires et les modalités d’accueil restent disponibles sur la page Contact."],
+            [NewsCategory::Cooperation, 'Renforcement de la coopération Sénégal–Maroc', 'renforcement-cooperation-senegal-maroc', false, 'Échanges sur la formation, l’économie et la culture entre Dakar et Rabat.', "La mission diplomatique suit plusieurs axes de coopération bilatérale.\n\nCette note présente les priorités partagées pour l’année en cours."],
+            [NewsCategory::Event, 'Journée culturelle sénégalaise à Rabat', 'journee-culturelle-senegalaise-rabat', true, 'Rencontres artistiques et échanges autour du patrimoine sénégalais.', "Une journée culturelle réunira artistes, étudiants et partenaires à Rabat.\n\nLe programme détaillé sera publié prochainement sur ce portail."],
+            [NewsCategory::Notice, 'Mise à jour des procédures de contact', 'mise-a-jour-procedures-contact', false, 'Précisions sur les formulaires en ligne et les délais de traitement.', "Les demandes d’information passent désormais prioritairement par les formulaires du site.\n\nLes urgences restent traitées par téléphone aux numéros publiés."],
+            [NewsCategory::Statement, 'Message de l’Ambassade pour la diaspora', 'message-ambassade-diaspora', false, 'Appel à rester informé des annonces officielles publiées sur ce portail.', "L’Ambassade invite la diaspora sénégalaise au Maroc à consulter régulièrement les actualités.\n\nLes communiqués officiels sont publiés dans cette rubrique."],
         ];
 
         foreach ($articles as $index => [$category, $title, $slug, $highlighted, $excerpt, $content]) {
@@ -192,26 +195,42 @@ class DemoContentFixtures extends Fixture implements DependentFixtureInterface, 
 
     private function loadBlog(ObjectManager $manager): void
     {
-        $post = new BlogPost();
-        $post->setTitle('Billet de test');
-        $post->setSlug('billet-de-test');
-        $post->setExcerpt('Billet pour vérifier le blog, la couverture et la galerie.');
-        $post->setContent("Ceci est un billet de test.\n\nIl contient une image de couverture et une image de galerie pour contrôler l’affichage.");
-        $post->setAuthorName('Service de communication');
-        $post->setCoverFileName($this->copyIllustration('public/images/slider/accueil.jpg'));
-        $post->setCoverAlt('Illustration de test — salle de réunion.');
-        $post->setStatus(PublicationStatus::Published);
-        $post->setPublishedAt(new \DateTimeImmutable());
+        $covers = [
+            'public/images/slider/accueil.jpg',
+            'public/images/slider/maroc.jpg',
+            'public/images/slider/senegal.jpg',
+        ];
+        $posts = [
+            ['Regards croisés Sénégal–Maroc', 'regards-croises-senegal-maroc', 'Chronique sur les liens humains et culturels entre les deux pays.', "Ce billet évoque les échanges quotidiens entre Sénégalais et Marocains.\n\nIl sert aussi à vérifier l’affichage du blog sur l’accueil."],
+            ['La chancellerie au quotidien', 'la-chancellerie-au-quotidien', 'Portrait des services d’accueil et d’information de la mission.', "La chancellerie accueille le public et oriente les démarches.\n\nCe texte de démonstration illustre un billet éditorial."],
+            ['Étudier au Sénégal depuis le Maroc', 'etudier-au-senegal-depuis-le-maroc', 'Pistes d’information pour les étudiants et leurs familles.', "Les demandes liées aux études passent par les circuits publiés sur le site.\n\nCe billet rappelle les pages utiles de la rubrique étudiants."],
+            ['Patrimoine et hospitalité', 'patrimoine-et-hospitalite', 'Invitation à découvrir la culture sénégalaise et marocaine.', "Culture, patrimoine et hospitalité restent au cœur des échanges.\n\nUne galerie photo accompagne ce billet de test."],
+            ['Suivre les publications de l’Ambassade', 'suivre-publications-ambassade', 'Comment rester informé des communiqués et notes officielles.', "Les actualités et le blog complètent les pages institutionnelles.\n\nAbonnez-vous aux annonces publiées sur le portail."],
+        ];
 
-        $image = new BlogMedia();
-        $image->setKind(BlogMediaKind::Photo);
-        $image->setFileName($this->copyIllustration('public/images/slider/maroc.jpg'));
-        $image->setAltText('Illustration de test — remparts.');
-        $image->setCaption('Image de galerie de test.');
-        $image->setPosition(1);
-        $post->addMedia($image);
+        foreach ($posts as $index => [$title, $slug, $excerpt, $content]) {
+            $cover = $covers[$index % count($covers)];
+            $post = new BlogPost();
+            $post->setTitle($title);
+            $post->setSlug($slug);
+            $post->setExcerpt($excerpt);
+            $post->setContent($content);
+            $post->setAuthorName('Service de communication');
+            $post->setCoverFileName($this->copyIllustration($cover));
+            $post->setCoverAlt('Illustration — '.$title.'.');
+            $post->setStatus(PublicationStatus::Published);
+            $post->setPublishedAt(new \DateTimeImmutable('-'.$index.' days'));
 
-        $manager->persist($post);
+            $image = new BlogMedia();
+            $image->setKind(BlogMediaKind::Photo);
+            $image->setFileName($this->copyIllustration($covers[($index + 1) % count($covers)]));
+            $image->setAltText('Galerie — '.$title.'.');
+            $image->setCaption('Image de galerie.');
+            $image->setPosition(1);
+            $post->addMedia($image);
+
+            $manager->persist($post);
+        }
     }
 
     private function copyIllustration(string $relative): string
